@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Strategy Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Retirement Withdrawal Simulator</h1>
+            <p>Monte Carlo Analysis (1,000 Trials)</p>
+        </header>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <div class="input-group">
+                    <label>Initial Portfolio ($)</label>
+                    <input type="number" id="initBal" value="1000000">
+                </div>
+                <div class="input-group">
+                    <label>Annual Mean Return (%)</label>
+                    <input type="number" id="meanRet" value="7" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Volatility/StDev (%)</label>
+                    <input type="number" id="volatility" value="15" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Starting Withdrawal ($)</label>
+                    <input type="number" id="initWith" value="44000">
+                </div>
+                <div class="input-group">
+                    <label>Annual Inflation (%)</label>
+                    <input type="number" id="inflation" value="3" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Years to Model</label>
+                    <input type="number" id="years" value="40">
+                </div>
+                <button id="runBtn">Run Simulation</button>
+            </aside>
+
+            <main class="dashboard">
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <h3>Success Rate</h3>
+                        <p id="successRate">--</p>
+                        <small>Ending with > $0</small>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Median End Balance</h3>
+                        <p id="medianEnd">--</p>
+                        <small>50th Percentile</small>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Worst 10% Outcome</h3>
+                        <p id="worst10">--</p>
+                        <small>Sequence of Returns Risk</small>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="spaghettiChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="histogramChart"></canvas>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
